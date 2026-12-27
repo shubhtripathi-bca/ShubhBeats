@@ -103,11 +103,29 @@
       font-weight: 700;
     }
 
+    /* Visible YT Player (Android APK/WebView me audio block na ho isliye) */
+    #ytWrap {
+      width: 100%;
+      max-width: 920px;
+      height: 210px;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1.5px solid rgba(240, 201, 135, 0.35);
+      background: #000;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    #ytWrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
     /* 3D Cover Carousel */
     .carousel {
       width: 100%;
       max-width: 920px;
-      height: 260px;
+      height: 250px;
       position: relative;
       display: flex;
       justify-content: center;
@@ -118,8 +136,8 @@
     }
     .card {
       position: absolute;
-      width: 210px;
-      height: 238px;
+      width: 205px;
+      height: 230px;
       border-radius: 18px;
       overflow: hidden;
       border: 1.5px solid rgba(240, 201, 135, 0.45);
@@ -130,10 +148,10 @@
       display: flex;
       flex-direction: column;
     }
-    .card img { width: 100%; height: 170px; object-fit: cover; background: #1a1009; }
-    .card-info { padding: 10px 12px; background: rgba(18, 11, 6, 0.94); flex: 1; text-align: center; }
-    .card-title { font-size: 0.9rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .card-artist { font-size: 0.75rem; color: #c7ab88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card img { width: 100%; height: 162px; object-fit: cover; background: #1a1009; }
+    .card-info { padding: 9px 12px; background: rgba(18, 11, 6, 0.94); flex: 1; text-align: center; }
+    .card-title { font-size: 0.88rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-artist { font-size: 0.74rem; color: #c7ab88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* Player Bar */
     .player {
@@ -181,9 +199,6 @@
     input[type="range"] { accent-color: #e7c07b; cursor: pointer; }
     #seekBar { flex: 1; }
 
-    /* Hidden YT Player */
-    #ytWrap { width: 1px; height: 1px; overflow: hidden; position: fixed; bottom: 0; right: 0; opacity: 0.01; pointer-events: none; }
-
     /* Playlist */
     .playlist {
       width: 100%;
@@ -221,9 +236,10 @@
     .track-tag { font-size: 0.68rem; color: #1b1008; background: #e7c07b; padding: 3px 8px; border-radius: 999px; font-weight: 700; }
 
     @media (max-width: 640px) {
-      .carousel { height: 235px; }
-      .card { width: 170px; height: 208px; }
-      .card img { height: 145px; }
+      #ytWrap { height: 195px; }
+      .carousel { height: 225px; }
+      .card { width: 165px; height: 200px; }
+      .card img { height: 140px; }
     }
   </style>
 </head>
@@ -251,7 +267,8 @@
     <button class="tab" onclick="filterSongs('custom', this)">Added Links</button>
   </div>
 
-  <section class="carousel" id="carousel"></section>
+  <!-- Visible YouTube Player -->
+  <div id="ytWrap"><div id="ytPlayer"></div></div>
 
   <section class="player">
     <div class="controls">
@@ -274,7 +291,7 @@
     <input type="range" id="volBar" min="0" max="100" value="85" style="width:85px" title="Volume" />
   </section>
 
-  <div id="ytWrap"><div id="ytPlayer"></div></div>
+  <section class="carousel" id="carousel"></section>
 
   <section class="playlist">
     <div class="playlist-head">
@@ -299,7 +316,6 @@
       { title: "Mere Sapno Ki Rani", artist: "Kishore Kumar", ytId: "9PdSmDRGIwM", cat: "old" }
     ];
 
-    // Load saved custom YouTube links from localStorage
     const savedCustom = JSON.parse(localStorage.getItem('shubhbeats_yt_custom') || '[]');
     let allTracks = [...savedCustom, ...defaultTracks];
     let tracks = [...allTracks];
@@ -329,10 +345,10 @@
 
     function onYouTubeIframeAPIReady() {
       ytPlayer = new YT.Player('ytPlayer', {
-        height: '1',
-        width: '1',
+        height: '210',
+        width: '100%',
         videoId: tracks[0]?.ytId || 'BddP6PYo2gs',
-        playerVars: { autoplay: 0, controls: 0, playsinline: 1 },
+        playerVars: { autoplay: 0, controls: 1, playsinline: 1, rel: 0 },
         events: {
           onReady: () => {
             ytReady = true;
@@ -372,7 +388,6 @@
       let title = "YouTube Song (" + id + ")";
       let artist = "Added via Link";
 
-      // Auto-fetch real song title & channel name via YouTube oEmbed
       try {
         const res = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${id}&format=json`);
         if (res.ok) {
@@ -444,6 +459,7 @@
 
       if (t.url) {
         mode = "local";
+        document.getElementById('ytWrap').style.display = 'none';
         if (ytReady) ytPlayer.pauseVideo();
         localAudio.src = t.url;
         if (autoPlay) {
@@ -452,6 +468,7 @@
         }
       } else {
         mode = "yt";
+        document.getElementById('ytWrap').style.display = 'block';
         localAudio.pause();
         if (ytReady) {
           ytPlayer.loadVideoById(t.ytId);
@@ -558,3 +575,4 @@
   </script>
 </body>
 </html>
+
