@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShubhBeats — Full Song Player</title>
+  <title>ShubhBeats — Music Player</title>
+  <meta name="theme-color" content="#2a1a0e" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body {
@@ -25,7 +26,7 @@
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     .brand {
       display: flex;
@@ -56,10 +57,10 @@
       padding: 10px 16px;
       border-radius: 999px;
       border: 1px solid rgba(240, 201, 135, 0.35);
-      background: rgba(20, 12, 7, 0.75);
+      background: rgba(20, 12, 7, 0.78);
       color: #f5e6d3;
       outline: none;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
     .btn {
       padding: 10px 16px;
@@ -78,19 +79,19 @@
       border: 1px solid rgba(240, 201, 135, 0.35);
     }
 
-    /* Filter Tabs */
+    /* Quick Category Chips */
     .tabs {
       width: 100%;
       max-width: 920px;
       display: flex;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 14px;
       flex-wrap: wrap;
     }
     .tab {
-      padding: 7px 16px;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       cursor: pointer;
       background: rgba(240, 201, 135, 0.1);
       border: 1px solid rgba(240, 201, 135, 0.25);
@@ -117,7 +118,7 @@
     }
     .card {
       position: absolute;
-      width: 215px;
+      width: 210px;
       height: 245px;
       border-radius: 18px;
       overflow: hidden;
@@ -129,7 +130,7 @@
       display: flex;
       flex-direction: column;
     }
-    .card img { width: 100%; height: 175px; object-fit: cover; background: #1a1009; }
+    .card img { width: 100%; height: 180px; object-fit: cover; background: #1a1009; }
     .card-info { padding: 10px 12px; background: rgba(18, 11, 6, 0.94); flex: 1; text-align: center; }
     .card-title { font-size: 0.9rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card-artist { font-size: 0.75rem; color: #c7ab88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -142,19 +143,19 @@
       backdrop-filter: blur(14px);
       border: 1px solid rgba(240, 201, 135, 0.32);
       border-radius: 28px;
-      padding: 14px 22px;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
       margin-bottom: 20px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
     }
     .controls { display: flex; align-items: center; gap: 10px; }
     .ctrl-btn {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: none;
       background: rgba(240, 201, 135, 0.14);
@@ -171,17 +172,15 @@
       color: #1c1108;
       font-size: 1.15rem;
     }
-    .now-playing { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 200px; }
+    .ctrl-btn.on { background: rgba(240, 201, 135, 0.35); color: #fff; }
+    .now-playing { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 210px; }
     .now-playing img { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(240, 201, 135, 0.4); }
     .np-meta { overflow: hidden; flex: 1; }
     .np-title { font-size: 0.94rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .np-artist { font-size: 0.78rem; color: #c7ab88; }
+    .np-artist { font-size: 0.76rem; color: #c7ab88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .progress-wrap { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 6px; font-size: 0.72rem; color: #c7ab88; }
     input[type="range"] { accent-color: #e7c07b; cursor: pointer; }
     #seekBar { flex: 1; }
-
-    /* Hidden/Compact YT Frame */
-    #ytWrap { width: 0; height: 0; overflow: hidden; position: absolute; }
 
     /* Playlist */
     .playlist {
@@ -198,7 +197,7 @@
       align-items: center;
       margin-bottom: 10px;
       padding: 0 6px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #e7c07b;
       font-weight: 600;
     }
@@ -213,16 +212,17 @@
     }
     .track:hover { background: rgba(240, 201, 135, 0.08); }
     .track.active { background: rgba(240, 201, 135, 0.18); border: 1px solid rgba(240, 201, 135, 0.35); }
-    .track img { width: 48px; height: 36px; border-radius: 6px; object-fit: cover; }
+    .track img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
     .track-meta { flex: 1; overflow: hidden; }
     .track-title { font-size: 0.9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .track-artist { font-size: 0.76rem; color: #c7ab88; }
-    .track-tag { font-size: 0.7rem; color: #1b1008; background: #e7c07b; padding: 3px 8px; border-radius: 999px; font-weight: 700; }
+    .track-tag { font-size: 0.68rem; color: #1b1008; background: #e7c07b; padding: 3px 8px; border-radius: 999px; font-weight: 700; }
+    .status { font-size: 0.85rem; color: #c7ab88; text-align: center; padding: 14px; }
 
     @media (max-width: 640px) {
       .carousel { height: 245px; }
-      .card { width: 175px; height: 215px; }
-      .card img { height: 150px; }
+      .card { width: 170px; height: 215px; }
+      .card img { height: 155px; }
     }
   </style>
 </head>
@@ -234,8 +234,8 @@
       <span>ShubhBeats</span>
     </div>
     <div class="search-box">
-      <input type="text" id="ytInput" placeholder="Paste any YouTube Song Link or Video ID..." />
-      <button class="btn" onclick="addYouTubeSong()">Play Full</button>
+      <input type="text" id="searchInput" placeholder="Search any song or artist..." />
+      <button class="btn" onclick="searchSongs()">Search</button>
     </div>
     <label class="btn btn-ghost">
       + Local MP3
@@ -244,24 +244,28 @@
   </header>
 
   <div class="tabs">
-    <button class="tab active" onclick="filterSongs('all', this)">All Songs</button>
-    <button class="tab" onclick="filterSongs('new', this)">New Hits</button>
-    <button class="tab" onclick="filterSongs('old', this)">Old Classics</button>
+    <button class="tab active" onclick="quickSearch('Arijit Singh', this)">Trending Hindi</button>
+    <button class="tab" onclick="quickSearch('Kishore Kumar', this)">Old Classics</button>
+    <button class="tab" onclick="quickSearch('Punjabi Hits', this)">Punjabi</button>
+    <button class="tab" onclick="quickSearch('Lofi Hindi', this)">Lo-Fi Chill</button>
+    <button class="tab" onclick="quickSearch('Asake', this)">International</button>
   </div>
 
   <section class="carousel" id="carousel"></section>
 
   <section class="player">
     <div class="controls">
+      <button class="ctrl-btn" id="shuffleBtn" onclick="toggleShuffle()" title="Shuffle">🔀</button>
       <button class="ctrl-btn" onclick="prevTrack()" title="Previous">⏮</button>
       <button class="ctrl-btn play" id="playBtn" onclick="togglePlay()" title="Play / Pause">▶</button>
       <button class="ctrl-btn" onclick="nextTrack()" title="Next">⏭</button>
+      <button class="ctrl-btn" id="repeatBtn" onclick="toggleRepeat()" title="Repeat">🔁</button>
     </div>
     <div class="now-playing">
-      <img id="npCover" src="https://img.youtube.com/vi/BddP6PYo2gs/hqdefault.jpg" alt="Cover" />
+      <img id="npCover" src="https://via.placeholder.com/100/2a1a0e/f0c987?text=SB" alt="Cover" />
       <div class="np-meta">
-        <div class="np-title" id="npTitle">Select a song to play</div>
-        <div class="np-artist" id="npArtist">ShubhBeats — Full Audio</div>
+        <div class="np-title" id="npTitle">Search a song to play</div>
+        <div class="np-artist" id="npArtist">ShubhBeats • Background Play Ready</div>
         <div class="progress-wrap">
           <span id="curTime">0:00</span>
           <input type="range" id="seekBar" min="0" max="100" value="0" />
@@ -269,52 +273,31 @@
         </div>
       </div>
     </div>
-    <input type="range" id="volBar" min="0" max="100" value="80" style="width:90px" title="Volume" />
+    <input type="range" id="volBar" min="0" max="1" step="0.05" value="0.9" style="width:85px" title="Volume" />
   </section>
-
-  <div id="ytWrap"><div id="ytPlayer"></div></div>
 
   <section class="playlist">
     <div class="playlist-head">
-      <span id="playlistLabel">All Full Songs (Old & New)</span>
+      <span id="playlistLabel">Trending Songs</span>
       <span id="trackCount">0 tracks</span>
     </div>
     <div id="trackList"></div>
   </section>
 
-  <audio id="localAudio"></audio>
+  <audio id="audio" preload="auto" playsinline></audio>
 
-  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
-    // Preloaded Full Songs (New + Old) via YouTube IDs
-    const allTracks = [
-      { title: "Kesariya", artist: "Arijit Singh (Brahmāstra)", ytId: "BddP6PYo2gs", cat: "new" },
-      { title: "Apna Bana Le", artist: "Arijit Singh (Bhediya)", ytId: "ElZfdU54Cp8", cat: "new" },
-      { title: "Tum Hi Ho", artist: "Arijit Singh (Aashiqui 2)", ytId: "Umqb9KENgmk", cat: "new" },
-      { title: "Heeriye", artist: "Jasleen Royal, Arijit Singh", ytId: "RLzC55ai0eo", cat: "new" },
-      { title: "Lag Ja Gale", artist: "Lata Mangeshkar (Classic)", ytId: "TFr6G5zveS8", cat: "old" },
-      { title: "Pal Pal Dil Ke Paas", artist: "Kishore Kumar (Blackmail)", ytId: "AMuRRXCuy-4", cat: "old" },
-      { title: "Chura Liya Hai Tumne", artist: "Asha Bhosle, Mohd. Rafi", ytId: "_R7w_eJ4w8s", cat: "old" },
-      { title: "Mere Sapno Ki Rani", artist: "Kishore Kumar (Aradhana)", ytId: "9PdSmDRGIwM", cat: "old" }
-    ];
-
-    let tracks = [...allTracks];
-    let currentIndex = 0;
-    let ytPlayer = null;
-    let ytReady = false;
-    let mode = "yt"; // "yt" or "local"
-    let progressTimer = null;
-
-    const localAudio = document.getElementById('localAudio');
+    const audio = document.getElementById('audio');
     const playBtn = document.getElementById('playBtn');
     const seekBar = document.getElementById('seekBar');
     const volBar = document.getElementById('volBar');
     const curTime = document.getElementById('curTime');
     const durTime = document.getElementById('durTime');
 
-    function getCover(t) {
-      return t.cover || `https://img.youtube.com/vi/${t.ytId}/hqdefault.jpg`;
-    }
+    let tracks = [];
+    let currentIndex = 0;
+    let isShuffle = false;
+    let isRepeat = false;
 
     function formatTime(sec) {
       if (!sec || isNaN(sec)) return '0:00';
@@ -323,167 +306,188 @@
       return `${m}:${s}`;
     }
 
-    function onYouTubeIframeAPIReady() {
-      ytPlayer = new YT.Player('ytPlayer', {
-        height: '1',
-        width: '1',
-        videoId: tracks[0].ytId,
-        playerVars: { autoplay: 0, controls: 0, playsinline: 1 },
-        events: {
-          onReady: () => {
-            ytReady = true;
-            ytPlayer.setVolume(Number(volBar.value));
-            updateUIOnly(0);
-          },
-          onStateChange: (e) => {
-            if (e.data === YT.PlayerState.ENDED) nextTrack();
-            if (e.data === YT.PlayerState.PLAYING) {
-              playBtn.textContent = '⏸';
-              startTimer();
-            } else if (e.data === YT.PlayerState.PAUSED) {
-              playBtn.textContent = '▶';
-            }
-          }
-        }
+    // Lock Screen & Notification Controls (Background Play)
+    function updateMediaSession(track) {
+      if (!('mediaSession' in navigator) || !track) return;
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: track.title,
+        artist: track.artist,
+        album: 'ShubhBeats',
+        artwork: [{ src: track.cover, sizes: '512x512', type: 'image/jpeg' }]
+      });
+      navigator.mediaSession.setActionHandler('play', () => { audio.play(); playBtn.textContent = '⏸'; });
+      navigator.mediaSession.setActionHandler('pause', () => { audio.pause(); playBtn.textContent = '▶'; });
+      navigator.mediaSession.setActionHandler('previoustrack', prevTrack);
+      navigator.mediaSession.setActionHandler('nexttrack', nextTrack);
+      navigator.mediaSession.setActionHandler('seekto', (details) => {
+        if (details.seekTime && audio.duration) audio.currentTime = details.seekTime;
       });
     }
 
-    function extractVideoId(input) {
-      const reg = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
-      const match = input.match(reg);
-      if (match) return match[1];
-      if (/^[a-zA-Z0-9_-]{11}$/.test(input.trim())) return input.trim();
-      return null;
+    // Clean HTML entities returned by some APIs
+    function decodeText(str) {
+      const el = document.createElement('textarea');
+      el.innerHTML = str || '';
+      return el.value;
     }
 
-    function addYouTubeSong() {
-      const raw = document.getElementById('ytInput').value.trim();
-      const id = extractVideoId(raw);
-      if (!id) {
-        alert("Valid YouTube song link ya 11-digit Video ID paste karein!");
-        return;
+    // Search Full Songs (JioSaavn public endpoint + iTunes fallback)
+    async function fetchSongs(query) {
+      const list = document.getElementById('trackList');
+      list.innerHTML = `<div class="status">Searching "${query}"...</div>`;
+      document.getElementById('playlistLabel').textContent = `Results for "${query}"`;
+
+      // Try JioSaavn public API first for full audio streams
+      try {
+        const res = await fetch(`https://saavn.dev/api/search/songs?query=${encodeURIComponent(query)}&limit=15`);
+        if (res.ok) {
+          const json = await res.json();
+          const results = (json.data && json.data.results) ? json.data.results : [];
+          const fullTracks = results.map(s => {
+            const urls = s.downloadUrl || [];
+            const bestAudio = urls[urls.length - 1]?.url || urls[0]?.url;
+            const imgs = s.image || [];
+            const bestImg = imgs[imgs.length - 1]?.url || imgs[0]?.url || '';
+            const artistName = s.artists?.primary?.map(a => a.name).join(', ') || 'Unknown Artist';
+            return {
+              title: decodeText(s.name),
+              artist: decodeText(artistName),
+              cover: bestImg,
+              url: bestAudio,
+              tag: 'FULL'
+            };
+          }).filter(t => t.url);
+
+          if (fullTracks.length > 0) {
+            tracks = fullTracks;
+            currentIndex = 0;
+            renderAll();
+            loadTrack(0, false);
+            return;
+          }
+        }
+      } catch (err) {
+        // Fallback below if CORS or API is temporarily unavailable
       }
-      const newTrack = { title: "Custom YouTube Song", artist: "Full Audio (" + id + ")", ytId: id, cat: "new" };
-      allTracks.unshift(newTrack);
-      tracks.unshift(newTrack);
-      document.getElementById('ytInput').value = '';
-      currentIndex = 0;
-      renderAll();
-      loadTrack(0, true);
+
+      // Fallback: iTunes Search API (always reachable in browser)
+      try {
+        const res2 = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=15`);
+        const data2 = await res2.json();
+        const apiTracks = (data2.results || [])
+          .filter(t => t.previewUrl)
+          .map(t => ({
+            title: t.trackName,
+            artist: t.artistName,
+            cover: t.artworkUrl100.replace('100x100', '500x500'),
+            url: t.previewUrl,
+            tag: 'AUDIO'
+          }));
+
+        if (!apiTracks.length) {
+          list.innerHTML = `<div class="status">Koi song nahi mila. Kuch aur search karein.</div>`;
+          return;
+        }
+        tracks = apiTracks;
+        currentIndex = 0;
+        renderAll();
+        loadTrack(0, false);
+      } catch (e) {
+        list.innerHTML = `<div class="status">Network error. Internet check karein ya "+ Local MP3" use karein.</div>`;
+      }
     }
 
+    function searchSongs() {
+      const q = document.getElementById('searchInput').value.trim();
+      if (q) fetchSongs(q);
+    }
+
+    function quickSearch(query, btn) {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('searchInput').value = query;
+      fetchSongs(query);
+    }
+
+    document.getElementById('searchInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') searchSongs();
+    });
+
+    // Local MP3 Upload
     document.getElementById('localFile').addEventListener('change', e => {
       Array.from(e.target.files).forEach(file => {
-        const lt = {
+        tracks.unshift({
           title: file.name.replace(/\.[^/.]+$/, ''),
           artist: 'Local Device',
-          url: URL.createObjectURL(file),
           cover: 'https://via.placeholder.com/400/2a1a0e/f0c987?text=MP3',
-          cat: 'local'
-        };
-        allTracks.unshift(lt);
-        tracks.unshift(lt);
+          url: URL.createObjectURL(file),
+          tag: 'MP3'
+        });
       });
       currentIndex = 0;
       renderAll();
       loadTrack(0, true);
     });
-
-    function filterSongs(cat, btn) {
-      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      tracks = cat === 'all' ? [...allTracks] : allTracks.filter(t => t.cat === cat);
-      document.getElementById('playlistLabel').textContent =
-        cat === 'all' ? 'All Full Songs (Old & New)' : cat === 'new' ? 'New Hits (Full)' : 'Old Classics (Full)';
-      currentIndex = 0;
-      renderAll();
-    }
-
-    function updateUIOnly(i) {
-      const t = tracks[i];
-      if (!t) return;
-      document.getElementById('npCover').src = getCover(t);
-      document.getElementById('npTitle').textContent = t.title;
-      document.getElementById('npArtist').textContent = t.artist;
-      renderAll();
-    }
 
     function loadTrack(index, autoPlay = true) {
       if (!tracks[index]) return;
       currentIndex = index;
       const t = tracks[index];
-      updateUIOnly(index);
-
-      if (t.url) {
-        mode = "local";
-        if (ytReady) ytPlayer.pauseVideo();
-        localAudio.src = t.url;
-        if (autoPlay) {
-          localAudio.play().catch(() => {});
-          playBtn.textContent = '⏸';
-        }
-      } else {
-        mode = "yt";
-        localAudio.pause();
-        if (ytReady) {
-          ytPlayer.loadVideoById(t.ytId);
-          if (!autoPlay) ytPlayer.pauseVideo();
-        }
+      audio.src = t.url;
+      document.getElementById('npCover').src = t.cover;
+      document.getElementById('npTitle').textContent = t.title;
+      document.getElementById('npArtist').textContent = t.artist;
+      updateMediaSession(t);
+      renderAll();
+      if (autoPlay) {
+        audio.play().then(() => { playBtn.textContent = '⏸'; }).catch(() => {});
       }
     }
 
     function togglePlay() {
-      if (mode === "local") {
-        if (localAudio.paused) { localAudio.play(); playBtn.textContent = '⏸'; }
-        else { localAudio.pause(); playBtn.textContent = '▶'; }
-      } else if (ytReady) {
-        const st = ytPlayer.getPlayerState();
-        if (st === YT.PlayerState.PLAYING) ytPlayer.pauseVideo();
-        else ytPlayer.playVideo();
+      if (!audio.src) return;
+      if (audio.paused) {
+        audio.play().then(() => { playBtn.textContent = '⏸'; }).catch(() => {});
+      } else {
+        audio.pause();
+        playBtn.textContent = '▶';
       }
     }
 
-    function nextTrack() { if (tracks.length) loadTrack((currentIndex + 1) % tracks.length, true); }
-    function prevTrack() { if (tracks.length) loadTrack((currentIndex - 1 + tracks.length) % tracks.length, true); }
-
-    function startTimer() {
-      clearInterval(progressTimer);
-      progressTimer = setInterval(() => {
-        if (mode === "yt" && ytReady && ytPlayer.getDuration) {
-          const cur = ytPlayer.getCurrentTime();
-          const dur = ytPlayer.getDuration();
-          if (dur > 0) {
-            seekBar.value = (cur / dur) * 100;
-            curTime.textContent = formatTime(cur);
-            durTime.textContent = formatTime(dur);
-          }
-        }
-      }, 500);
+    function toggleShuffle() {
+      isShuffle = !isShuffle;
+      document.getElementById('shuffleBtn').classList.toggle('on', isShuffle);
     }
 
-    localAudio.addEventListener('timeupdate', () => {
-      if (mode === "local" && localAudio.duration) {
-        seekBar.value = (localAudio.currentTime / localAudio.duration) * 100;
-        curTime.textContent = formatTime(localAudio.currentTime);
-        durTime.textContent = formatTime(localAudio.duration);
-      }
+    function toggleRepeat() {
+      isRepeat = !isRepeat;
+      document.getElementById('repeatBtn').classList.toggle('on', isRepeat);
+    }
+
+    function nextTrack() {
+      if (!tracks.length) return;
+      if (isRepeat) { audio.currentTime = 0; audio.play(); return; }
+      const next = isShuffle ? Math.floor(Math.random() * tracks.length) : (currentIndex + 1) % tracks.length;
+      loadTrack(next, true);
+    }
+
+    function prevTrack() {
+      if (!tracks.length) return;
+      loadTrack((currentIndex - 1 + tracks.length) % tracks.length, true);
+    }
+
+    audio.addEventListener('timeupdate', () => {
+      if (!audio.duration) return;
+      seekBar.value = (audio.currentTime / audio.duration) * 100;
+      curTime.textContent = formatTime(audio.currentTime);
+      durTime.textContent = formatTime(audio.duration);
     });
-    localAudio.addEventListener('ended', nextTrack);
 
+    audio.addEventListener('ended', nextTrack);
     seekBar.addEventListener('input', () => {
-      if (mode === "local" && localAudio.duration) {
-        localAudio.currentTime = (seekBar.value / 100) * localAudio.duration;
-      } else if (mode === "yt" && ytReady) {
-        const dur = ytPlayer.getDuration();
-        if (dur > 0) ytPlayer.seekTo((seekBar.value / 100) * dur, true);
-      }
+      if (audio.duration) audio.currentTime = (seekBar.value / 100) * audio.duration;
     });
-
-    volBar.addEventListener('input', () => {
-      const v = Number(volBar.value);
-      localAudio.volume = v / 100;
-      if (ytReady) ytPlayer.setVolume(v);
-    });
+    volBar.addEventListener('input', () => { audio.volume = volBar.value; });
 
     function renderAll() {
       document.getElementById('trackCount').textContent = `${tracks.length} tracks`;
@@ -502,7 +506,12 @@
         card.style.transform = `translateX(${diff * 185}px) scale(${diff === 0 ? 1.05 : 0.85 - Math.abs(diff) * 0.08}) rotateY(${diff * -20}deg)`;
         card.style.zIndex = 10 - Math.abs(diff);
         card.style.opacity = diff === 0 ? 1 : 0.65 - Math.abs(diff) * 0.15;
-        card.innerHTML = `<img src="${getCover(t)}" alt="${t.title}" /><div class="card-info"><div class="card-title">${t.title}</div><div class="card-artist">${t.artist}</div></div>`;
+        card.innerHTML = `
+          <img src="${t.cover}" alt="${t.title}" />
+          <div class="card-info">
+            <div class="card-title">${t.title}</div>
+            <div class="card-artist">${t.artist}</div>
+          </div>`;
         card.onclick = () => loadTrack(i, true);
         carousel.appendChild(card);
       });
@@ -515,18 +524,19 @@
         const row = document.createElement('div');
         row.className = `track ${i === currentIndex ? 'active' : ''}`;
         row.innerHTML = `
-          <img src="${getCover(t)}" alt="${t.title}" />
+          <img src="${t.cover}" alt="${t.title}" />
           <div class="track-meta">
             <div class="track-title">${t.title}</div>
             <div class="track-artist">${t.artist}</div>
           </div>
-          <span class="track-tag">${t.cat === 'old' ? 'OLD' : t.cat === 'local' ? 'MP3' : 'FULL'}</span>`;
+          <span class="track-tag">${t.tag}</span>`;
         row.onclick = () => loadTrack(i, true);
         list.appendChild(row);
       });
     }
 
-    renderAll();
+    // Default startup songs
+    fetchSongs('Arijit Singh');
   </script>
 </body>
 </html>
